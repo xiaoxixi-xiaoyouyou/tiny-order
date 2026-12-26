@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 import traceback
 
-from cafe.feedback import ROOT, Retry
+from cafe.feedback import ROOT, Retry, METRICS
 
 EXPLAIN = {
     'IndentationError': '同一段里的语句应左边对齐。冒号下面通常多缩进四个空格。',
@@ -77,5 +77,7 @@ if __name__ == '__main__':
             traceback.print_exc()
         seen, hint = problem(e)
         record = {'ok': False, 'seen': seen, 'hint': hint}
+    if METRICS:
+        record['metrics'] = METRICS
     Path(output).write_text(json.dumps(record, ensure_ascii=False), encoding='utf-8')
     sys.exit(0 if record['ok'] else 1)

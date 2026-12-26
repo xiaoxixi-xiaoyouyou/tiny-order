@@ -43,3 +43,6 @@ def student(stage, name):
     fn = getattr(mod, name)
     require(callable(fn), f'{name} 现在不能被调用。', '检查是否把函数名重新赋给了一个数或列表。')
     return fn
+
+# 只供本次子进程记录可视化用的测量值。
+METRICS = {}
