@@ -26,7 +26,8 @@ window.BOOK = {
     "ai": "用纸和笔打比方，给我解释编辑器、文件、终端和 Python 各管什么。不要写我的代码。",
     "tryout": "另建一个 scratch.py，自己写两行显示不同的话，保存后用 python scratch.py 运行。故意少写一个右括号，看看行号，再修好它。",
     "ref": "start",
-    "uses": []
+    "uses": [],
+    "quizHint": "找一找哪几行真正调用了 print。"
   },
   "02": {
     "id": "02",
@@ -54,7 +55,8 @@ window.BOOK = {
     "ai": "请用整理书架的例子解释变量赋值、字符串和整数。出一道心算题，等我回答后再评价。",
     "tryout": "在 scratch.py 里依次执行 x = 2、x = x + 1、print(x)。解释这个等号为什么和数学课上的等号不同。",
     "ref": "start",
-    "uses": []
+    "uses": [],
+    "quizHint": "留意数字两边有没有引号。"
   },
   "03": {
     "id": "03",
@@ -82,7 +84,8 @@ window.BOOK = {
     "ai": "我不理解输入和输出。请用一段对话演示哪个动作把信息交给电脑，哪个动作把信息送回给我。",
     "tryout": "在 scratch.py 让电脑依次询问城市和天气，再用一句话复述。做到这里就去学保存第一个 Git 版本。",
     "ref": "io",
-    "uses": []
+    "uses": [],
+    "quizHint": "谁先运行，int 还是外面的加法？"
   },
   "g1": {
     "id": "g1",
@@ -145,7 +148,8 @@ window.BOOK = {
         "再次暂存。先看将要提交的内容，再提交。最后一行显示最近一次提交具体改了什么。",
         "git add journal.txt\ngit diff --staged\ngit commit -m \"记下第一次版本管理\"\ngit show HEAD"
       ]
-    ]
+    ],
+    "quizHint": "把 add 想成挑选一张特定时刻的照片。挑完再改，照片会自动更新吗？"
   },
   "04": {
     "id": "04",
@@ -173,7 +177,8 @@ window.BOOK = {
     "ai": "用投币机解释参数、函数调用和返回值。请让我先预测一个例子的结果，再指出理解偏差。",
     "tryout": "用同一个函数连续算三张单。如果杯数变成 0 或单价是小数，结果还合理吗？",
     "ref": "flow",
-    "uses": []
+    "uses": [],
+    "quizHint": "把交回的结果和显示时临时增加的数分开。"
   },
   "05": {
     "id": "05",
@@ -201,7 +206,8 @@ window.BOOK = {
     "ai": "用判断图书是否到期的例子解释 ==、=、if 和 else。不要给饮品店的实现。",
     "tryout": "在草稿里把条件改成小于等于。找出一个恰好能区分两个版本的温度。",
     "ref": "flow",
-    "uses": []
+    "uses": [],
+    "quizHint": "小于和小于等于在哪个温度上会有区别？"
   },
   "06": {
     "id": "06",
@@ -229,7 +235,8 @@ window.BOOK = {
     "ai": "请出一道关于切片和解包的水果题，用纸上格子解释我错在哪里，先不要揭晓答案。",
     "tryout": "把列表最后一项换成另一个号牌。解释为什么两杯饮料仍然在相同位置。",
     "ref": "start",
-    "uses": []
+    "uses": [],
+    "quizHint": "把 1、2、3 三个下标列出来，最后那个属于右边界。"
   },
   "07": {
     "id": "07",
@@ -257,7 +264,8 @@ window.BOOK = {
     "ai": "我想学会用纸跟踪循环。用统计有几天下雨的例子，每轮让我填一次变量的值。",
     "tryout": "准确率相同时，测 1 张订单和测 100 张订单提供的信息一样多吗？",
     "ref": "flow",
-    "uses": []
+    "uses": [],
+    "quizHint": "想象前一轮已经有了累计数。下一轮的第一行又做了什么？"
   },
   "08": {
     "id": "08",
@@ -285,7 +293,8 @@ window.BOOK = {
     "ai": "请用装文具的例子讲 append 怎样改变原列表，再让我比较两种不同缩进的效果。",
     "tryout": "草稿中打印出每次 append 后的列表。比较在循环里和循环外创建空列表的区别。",
     "ref": "lists",
-    "uses": []
+    "uses": [],
+    "quizHint": "看看 append 的缩进，三个分数中哪些能进入那个分支？"
   },
   "09": {
     "id": "09",
@@ -313,7 +322,8 @@ window.BOOK = {
     "ai": "请用寄存柜解释列表下标和字典键的区别。再问我为什么词编号不能直接表示相似程度。",
     "tryout": "把两个词的编号调换，手算同一句话的新编码。然后在实验分支保存你的工作。",
     "ref": "lists",
-    "uses": []
+    "uses": [],
+    "quizHint": "比较方括号里的 owner 和 \"owner\"。"
   },
   "g2": {
     "id": "g2",
@@ -365,7 +375,8 @@ window.BOOK = {
         "先回 main，再合并 counter。看到两条线汇合后才删除已合并的分支名。-d 会检查是否已合并。",
         "git switch main\ngit merge --no-ff counter -m \"合并柜台实验\"\ngit log --graph --oneline --all --decorate -8\ngit branch -d counter"
       ]
-    ]
+    ],
+    "quizHint": "先用 git branch 找到带星号的那条分支。"
   },
   "10": {
     "id": "10",
@@ -396,7 +407,8 @@ window.BOOK = {
     "uses": [
       "05",
       "06"
-    ]
+    ],
+    "quizHint": "想想如果一行里还出现字母，split 应该得到哪一种值。"
   },
   "11": {
     "id": "11",
@@ -424,7 +436,8 @@ window.BOOK = {
     "ai": "我只学过函数。用两盏灯解释类、对象、self 和初始化。让我画一次调用发生时的状态。",
     "tryout": "在 scratch.py 给 Lamp 增加一个换色方法。让一盏灯换色，确认另一盏灯没有变化。",
     "ref": "classes",
-    "uses": []
+    "uses": [],
+    "quizHint": "分别画两盏灯，想想第二次调用改变了哪一个实例。"
   },
   "12": {
     "id": "12",
@@ -452,7 +465,8 @@ window.BOOK = {
     "ai": "用“传递一张菜谱”和“交出做好的菜”解释函数名和函数调用的区别，不要写循环。",
     "tryout": "把 repeat 的动作换成字符串处理。一次动作不依赖数字时，循环还能用吗？",
     "ref": "flow",
-    "uses": []
+    "uses": [],
+    "quizHint": "函数名后有没有用于立即执行的圆括号？"
   },
   "13": {
     "id": "13",
@@ -483,7 +497,8 @@ window.BOOK = {
     "uses": [
       "07",
       "10"
-    ]
+    ],
+    "quizHint": "店员作出预测时，是否已经拿到了正确答案？"
   },
   "g3": {
     "id": "g3",
@@ -528,7 +543,7 @@ window.BOOK = {
       ],
       [
         "换成同伴身份",
-        "如果编辑器隐藏点开头的目录，用打开文件功能进入 .practice/friend/team.txt。仅将这个副本的一行内容改成“今日值班：小林”，保存。根目录的 team.txt 先不要动。",
+        "如果编辑器隐藏点开头的目录，用打开文件功能进入 .practice/friend/team.txt。仅将这个副本的一行内容改成“今日值班：小林”，保存。macOS 选文件时可以用 ⌘⇧. 显示隐藏目录。根目录的 team.txt 先不要动。",
         "git -C .practice/friend config user.name \"Friend\"\ngit -C .practice/friend config user.email \"friend@example.invalid\"\ngit -C .practice/friend diff -- team.txt"
       ],
       [
@@ -541,7 +556,8 @@ window.BOOK = {
         "执行 fetch 后打开主目录的 team.txt，对照 HEAD 与 desk/main 的差异。再运行 pull，重新看这个文件。",
         "git fetch desk\ngit log --oneline HEAD..desk/main\ngit diff HEAD desk/main -- team.txt\ngit pull --ff-only desk main\ngit status"
       ]
-    ]
+    ],
+    "quizHint": "对比抓取前后的本地文件和 desk/main 指针。"
   },
   "14": {
     "id": "14",
@@ -569,7 +585,8 @@ window.BOOK = {
     "ai": "请用天气预报解释什么叫下一个词预测。只用四个完全不同的词画两行，让我指出错位。",
     "tryout": "如果每个位置的目标都变成它当前看到的词，损失可能很低。这样训练还需要学会预测未来吗？",
     "ref": "transformer",
-    "uses": []
+    "uses": [],
+    "quizHint": "给相邻的两个词之间画一根箭头，数数箭头。"
   },
   "15": {
     "id": "15",
@@ -600,7 +617,8 @@ window.BOOK = {
     "ref": "optim",
     "uses": [
       "12"
-    ]
+    ],
+    "quizHint": "想一想猜的总价比实际收款少，往哪个方向调会更接近？"
   },
   "16": {
     "id": "16",
@@ -613,7 +631,7 @@ window.BOOK = {
     ],
     "example": "import torch\n\nscores = torch.tensor([[7, 8], [5, 9], [6, 3]])\nprint(scores.shape, scores.dtype)\nprint(scores[0, :])\nprint(scores[:, 0])\nprint(scores.shape[-1])",
     "steps": [
-      "先完成本页的一次性安装，再把本页的示例放到 scratch.py 里跑一遍。说出哪一行选中一个人的成绩，哪一行选中所有人的第一科。",
+      "安装好 PyTorch 后，把本页的示例放到 scratch.py 里跑一遍。说出哪一行选中一个人的成绩，哪一行选中所有人的第一科。",
       "在 work/s16.py 的 batch 里把输入 rows 变成 long 类型的二维张量，交回整个张量和每行末尾的编号组成的一维张量。",
       "当只有一张订单时，最后一列的形状仍应是 [1]，不能变成一个没有维度的数。"
     ],
@@ -628,7 +646,8 @@ window.BOOK = {
     "ai": "请用学生成绩表解释张量的维度、shape、dtype，给我两道只需判断形状的小题。",
     "tryout": "把示例改成一行三个数。比较选一项、选一整列和只保留最后一列的切片三者的形状。",
     "ref": "tensor",
-    "uses": []
+    "uses": [],
+    "quizHint": "冒号所在的那一维保留了所有成员。"
   },
   "17": {
     "id": "17",
@@ -656,7 +675,8 @@ window.BOOK = {
     "ai": "请用两道菜、三种食材和每种食材的价格讲一次矩阵乘法。我先手算，你再评价。",
     "tryout": "让一个查询向量所有成分都为 0，不管如何换候选，这一行得分应该是多少？",
     "ref": "tensor",
-    "uses": []
+    "uses": [],
+    "quizHint": "画出左边有几行，右边有几列。"
   },
   "18": {
     "id": "18",
@@ -684,7 +704,8 @@ window.BOOK = {
     "ai": "请用四种颜色讲独热编码，解释为什么编号为 3 并不代表比编号为 1 更重要。",
     "tryout": "在纸上交换一张订单开头的两杯。独热向量是哪些位置发生变化？",
     "ref": "onehot",
-    "uses": []
+    "uses": [],
+    "quizHint": "一个词占用一整排独热向量。现在有几排？"
   },
   "19": {
     "id": "19",
@@ -708,13 +729,14 @@ window.BOOK = {
       0,
       "6 是梯度。反向传播本身不改边长。"
     ],
-    "hint": "如果看见 doesn’t require grad，先问哪一个值是要学习的参数，再找计算途中是否过早取出了普通数字。",
+    "hint": "如果看见 does not require grad，先问哪一个值是要学习的参数，再找计算途中是否过早取出了普通数字。",
     "ai": "请用一句话区分损失、梯度和参数更新。再问我，如果只反传不更新，会发生什么？",
     "tryout": "比较同一模型在清空和不清空梯度时连续两次重新计算损失并反传后的结果。",
     "ref": "autograd",
     "uses": [
       "15"
-    ]
+    ],
+    "quizHint": "把参数的值和参数的 grad 分别写在两个格子里。"
   },
   "g4": {
     "id": "g4",
@@ -766,7 +788,8 @@ window.BOOK = {
         "在编辑器中读懂标记两边的文字，写成一条让小林上早班、小周上晚班的安排，删掉冲突标记，保存。先检查再提交。",
         "git add team.txt\ngit diff --staged\ngit commit -m \"保留早晚两班\"\ngit log --oneline --graph -7"
       ]
-    ]
+    ],
+    "quizHint": "当前要整合的两个版本，之前各自有没有完成提交？"
   },
   "20": {
     "id": "20",
@@ -778,7 +801,7 @@ window.BOOK = {
       "class DrinkNet(nn.Module) 让模型继承 PyTorch 模块的能力。super().__init__() 先准备父类的内部记录。把层保存到 self 的属性，训练时才能找到这些参数。构造函数只负责建层。forward 负责把数据传给已经建好的层。",
       "对象也可以像函数一样被调用。model(x) 会让框架运行 forward。这里的输入是 [B, T×V]，输出是 [B,V]。一个输出代表一个候选词的原始分数，常叫 logit。"
     ],
-    "example": "import torch\nfrom torch import nn\n\nproject = nn.Linear(3, 2)\nsample = torch.tensor([[1., 2., 0.]])\nprint(project(sample).shape)\nprint(nn.ReLU()(torch.tensor([-2., 0., 4.])))",
+    "example": "import torch\nfrom torch import nn\n\nproject = nn.Linear(3, 2)\nsample = torch.tensor([[1., 2., 0.]])\nprint(project(sample).shape)\nactivate = nn.ReLU()\nprint(activate(torch.tensor([-2., 0., 4.])))",
     "steps": [
       "先跑示例，再画出 width、hidden、classes 三种宽度。把 hidden 想成中间工作台可容纳的数字个数。",
       "在 work/s20.py 完成构造方法。准备两层 Linear 和一个 ReLU，把它们保存成属性，不能把宽度固定成某次测试的数。",
@@ -795,7 +818,8 @@ window.BOOK = {
     "ai": "请画一个只有两个输入、一个输出的神经元。解释权重、偏置、激活各做什么，再问我两个检查问题。",
     "tryout": "为什么同一张订单换一下两杯的位置，预测可以改变？找出第 18 关保留词序的地方。",
     "ref": "nn",
-    "uses": []
+    "uses": [],
+    "quizHint": "每个输出除了连接到三个输入，还拥有一个独立的偏置。"
   },
   "21": {
     "id": "21",
@@ -805,6 +829,7 @@ window.BOOK = {
     "concept": [
       "网络给每个候选词打分。softmax 把分数变成一组总和为 1 的概率。交叉熵可以理解成“对正确答案感到多意外”。单个样本是正确词概率的负自然对数。给正确词的概率越大，损失越小。F.cross_entropy 接受原始分数和整数标签，内部已处理相应的归一化，不要提前对分数做 softmax。",
       "优化器是负责修改参数的对象。optimizer.zero_grad() 清掉旧梯度，optimizer.step() 根据现有梯度更新参数。反向传播会累积梯度，所以每一轮要分清旧值和新值。损失的 backward() 方法在第 19 关已经用过。",
+      "自测会把创建好的优化器交给你。理解它从哪里来，可以读这一句 optimizer = torch.optim.SGD(model.parameters(), lr=0.1)。model.parameters() 给出这一张网络中需要学习的数，SGD 会把参数沿梯度反方向移动，lr 控制步长。第 22 和 27 关用 Adam，它会参考过去的梯度调整各参数的步长，调用方法相同。",
       "第一个模型给 [B,V]，下一个模型给 [B,T,V]。都可以把最后的类别轴保留，其他轴合成样本轴。标签里没有类别轴，要展成一维。reshape(-1) 只留一维，shape[-1] 表示最后一轴的长度。"
     ],
     "example": "import torch\nfrom torch.nn import functional as F\n\nscores = torch.tensor([[2., -1.], [0., 4.]])\nlabels = torch.tensor([0, 1])\nprint(F.cross_entropy(scores, labels).item())\nprint(F.cross_entropy(scores, 1 - labels).item())",
@@ -824,7 +849,8 @@ window.BOOK = {
     "ai": "请用一个很小的例子讲预测分数与交叉熵的关系。不要给训练循环代码，让我自己说明有哪些动作。",
     "tryout": "暂时省掉清理旧梯度的动作，观察测试中的反例。能解释差异后恢复代码，再次通过。",
     "ref": "loss",
-    "uses": []
+    "uses": [],
+    "quizHint": "负责调节步幅的设置，只有实际走出一步才会起作用。"
   },
   "22": {
     "id": "22",
@@ -861,7 +887,8 @@ window.BOOK = {
       "18",
       "20",
       "21"
-    ]
+    ],
+    "quizHint": "比较新单的正确比例和永远猜红茶的正确比例。"
   },
   "23": {
     "id": "23",
@@ -890,7 +917,8 @@ window.BOOK = {
     "ai": "请给我一张四行四列的空表。我来标出因果遮罩，然后你检查哪里看到了未来。不要给实现代码。",
     "tryout": "为什么训练时整句已经在内存里，却不允许前面的词看到后面的词？如果只在预测时遮挡会怎样？",
     "ref": "attention",
-    "uses": []
+    "uses": [],
+    "quizHint": "第一个位置能看到它自己吗？"
   },
   "24": {
     "id": "24",
@@ -922,7 +950,8 @@ window.BOOK = {
     "uses": [
       "17",
       "23"
-    ]
+    ],
+    "quizHint": "看两个点的第一坐标，谁占的份量更大？"
   },
   "25": {
     "id": "25",
@@ -953,7 +982,8 @@ window.BOOK = {
     "ref": "transformer",
     "uses": [
       "24"
-    ]
+    ],
+    "quizHint": "把支路作为一个增量加在主路上，试着用数字 3 和 0。"
   },
   "26": {
     "id": "26",
@@ -984,7 +1014,8 @@ window.BOOK = {
     "ref": "nn",
     "uses": [
       "25"
-    ]
+    ],
+    "quizHint": "位置描述的是词在单张订单中的次序。"
   },
   "27": {
     "id": "27",
@@ -1021,7 +1052,8 @@ window.BOOK = {
       "21",
       "22",
       "26"
-    ]
+    ],
+    "quizHint": "损失包含取杯之前的预测。那些选择都能由前面的词唯一决定吗？"
   },
   "g5": {
     "id": "g5",
@@ -1074,10 +1106,11 @@ window.BOOK = {
         "git tag v1.0\ngit show --stat v1.0\ngit remote -v\ngit push desk main v1.0"
       ],
       [
-        "复盘",
-        "先运行下面的 G5 检查。随后在同一主目录验收全部关卡，打开我的进度.html 对照错单和损失曲线。",
+        "最后再验收",
+        "先做页面下方的 G5 单关自测，再在同一主目录执行这里的总检查，打开我的进度.html 对照错单和损失曲线。",
         "python go.py all"
       ]
-    ]
+    ],
+    "quizHint": "找一找 git log 中有没有一条新的 Revert 记录。"
   }
 };

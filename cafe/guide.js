@@ -94,12 +94,12 @@ function setup(){
   ${item('在项目根目录打开终端',`<p>${win?'在文件资源管理器打开项目根目录。点地址栏，输入 cmd 并回车。这里统一用命令提示符，不用切到 PowerShell。':'macOS 打开“终端”，输入 cd 和一个空格，从访达把项目根目录拖到终端后按回车。Linux 可以在项目目录右键选“在终端打开”。'}</p><p>在终端一行一行输入，按回车运行。第一行输出文件列表，应能看见 go.py。第二行输出 Python 的版本。</p>${terminal((win?'dir':'ls')+'\npython --version')}
     <p class="small">如果开头是 &gt;&gt;&gt;，你在 Python 交互窗口。先输入 exit() 回车，再回到系统终端。${win?'若 python 找不到且 py -3.12 --version 可用，后续把命令开头的 python 换成 py -3.12。':''}</p>`,2)}
   ${item('试运行，今天不安装深度学习库',`<p>第一条命令展示示例订单，不会训练。第二条运行你要改的第一个文件，应当看到“准备中”。</p>${terminal('python go.py demo\npython work/s01.py')}
-  <p>从下一关开始，深色框标明是示例还是终端命令。示例可以另存为根目录的 <code>scratch.py</code>，用 <code>${cmd('python scratch.py')}</code> 运行。这个文件不会计分。</p>`,3)}
+  <p>练习示例时，在编辑器打开“文件 → 新建文本文件”，输入代码，点“另存为”。选项目根目录，文件名填 <code>scratch.py</code>，用 <code>${cmd('python scratch.py')}</code> 运行。确认扩展名是 .py，不能多一个 .txt。这个文件不会计分。</p>`,3)}
   ${item('到 G1 再用 Git',`<p>现在也可以先运行下面的命令。能看到版本号就准备好了。找不到时从 ${link('https://git-scm.com/downloads','Git 官网')} 安装，重开终端复查。Git 会帮你随时找回旧版本。</p>${code('git --version')}`,4)}
   <div class="footer"><a href="#tools">命令跑不起来？看常见错误</a>${button('01','开始第 01 关 →')}</div>`;
 }
 function torchSetup(){
-  const activate=win?'\\.venv\\Scripts\\activate.bat'.slice(1):'source .venv/bin/activate';
+  const activate=win?'.venv\\Scripts\\activate.bat':'source .venv/bin/activate';
   const install=win?'python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu\npython -m pip install -r requirements.txt':'python3 -m pip install -r requirements.txt';
   return details('到这里再安装 PyTorch · 首次约需数分钟',`<p>先在根目录确认 Python 为 3.11 或 3.12。虚拟环境把这个项目的库与电脑上其他项目隔开。创建只做一次，每次重开终端重新执行第二行激活。初次下载需要网络，训练只用 CPU。</p>
    ${tabs()}${terminal('python -m venv .venv\n'+activate)}
@@ -116,6 +116,24 @@ function graph(values,label){
   const py=v=>100-90*(v-min)/(max-min || 1);
   const points=values.map((v,i)=>[10+480*i/Math.max(1,values.length-1),py(v)].join(',')).join(' ');
   return `<div class="plot"><svg viewBox="0 0 500 112" role="img" aria-label="${esc(label)}"><path d="M10 10 V100 H490" fill="none" stroke="#95b4a8"/><path d="M10 ${py(0)} H490" stroke="#95b4a8" stroke-dasharray="4 5"/><polyline fill="none" stroke="#006657" stroke-width="2.6" points="${points}"/></svg><div class="small">${esc(label)}</div></div>`;
+}
+function bridge(k){
+  if(k==='13')return details('动手前 · 你已经会读这些 Python 吗？',
+   '<p>先遮住下半段，在纸上标出参数、循环变量和最后的返回值。看完就关掉这个例子，独立完成这关。</p>'+
+   code('from math import sqrt as root\n\ndef longest(values):\n    best = 0\n    for v in values:\n        if v > best:\n            best = v\n    return root(best)\n\nprint(longest([4, 16, 9]))')+
+   '<p>as 是给导入的函数起别名。先追踪 best 三次的值，然后用草稿验证。试着把列表换成空列表，再讲一遍什么时候函数结束。</p>'+
+   '<p>进入后半程前，确认你可以不看例子写一个函数，遍历两行列表，查一次词典，把结果装进列表并交回。能用一对括号调用对象上的方法。能根据行号看懂一次下标错误。卡住时回到 04–12 做对应小题。</p>',true);
+  return details('先动手读懂父类、参数名和连续调用',code('class Label:\n    def __init__(self, text):\n        self.text = text\n\nclass Tag(Label):\n    def __init__(self, text, color):\n        super().__init__(text)\n        self.color = color\n\ntag = Tag(color="蓝", text="  tea  ")\nprint(tag.text.strip().upper(), tag.color)')+
+   '<p>Tag 继承 Label。先请父类保存文字，再保存自己的颜色。创建时用参数名传值，不必按原顺序。strip 去除两端空白，upper 转大写。先预测，再在草稿里试。把最后一行拆成三行，确认每个句点前的对象是什么。</p>',true);
+}
+function journey(k){
+  const note=k==='14'?'指着输入的第二个词说出它该预测谁。试着交换两杯，重新填目标行。':
+  k==='22'?'浅层网络先把五个词各变成 10 个数，摊平成 50 个输入。隐藏层有 48 个单元，最后给 10 种词打分。它只用目标行最后一格计分。':
+  '每个编号先查到 32 个数。两个块保持长度 5 和宽度 32，输出层为每个位置给 10 种词打分。训练时五列都算损失，试单只取最后一列。';
+  return `<section class="card"><h3>跟踪一张订单</h3>
+   <div class="sequence">${[['输入','红茶','牛奶','堂食','取','二号'],['目标','牛奶','堂食','取','二号','牛奶']].map(row=>row.map((w,i)=>i?`<span>${w}</span>`:`<b>${w}</b>`).join('')).join('')}</div>
+   <p>${note}</p>
+   <p class="small">第一位客人有 4 种选择，第二位选不同的饮料，有 3 种。再乘 3 种用餐方式和 2 个号牌，共 72 张单。对每种有序饮料组合，留出一种用餐方式用于验证。两种号牌一起留出。</p></section>`;
 }
 function widget(id){
   if(id==='15') return `<section class="card"><h3>调一调 · 学习率</h3><p>用另一笔账练习。两张票共 12 元，初猜一张 3 元。拖动滑块看 10 次更新后的票价。</p>
@@ -138,7 +156,7 @@ function historyBox(k){
   if(!r) return '';
   return `<section class="tip ${r.stale||!r.ok?'warn':'good'}"><b>${state(k)} · 已自测 ${r.tries} 次</b>
    ${r.stale?'<p>这个练习或它依赖的代码改过了，以下是上次结果，请重新自测。</p>':''}
-   ${r.seen?text(r.seen)+text(r.hint):''}${r.log?`<pre class="log">${esc(r.log)}</pre>`:''}</section>${metrics(r.metrics)}`;
+   ${r.deps?'<p>会用到之前的练习，可以先复测 '+r.deps.map(n=>`<a href="#${esc(n)}">${esc(n)}</a>`).join('、')+'</p>':''}${r.seen?text(r.seen)+text(r.hint):''}${r.log?`<pre class="log">${esc(r.log)}</pre>`:''}</section>${metrics(r.metrics)}`;
 }
 
 function lesson(k){
@@ -154,8 +172,9 @@ function lesson(k){
     ${k==='16'?torchSetup():''}
     ${k==='01'?`<div class="tip">现在先打开 work/s01.py，先不动它。在终端运行 <code>${cmd('python work/s01.py')}</code>，然后读下面两段话。</div>`:''}
     ${k==='g1'?`<p class="tip">Git 管理你的文件版本。这里的 Git 命令都在终端逐行输入。先读每一步的操作说明，不要把命令写进 .py。</p>`:''}
+    ${k==='13'||k==='20'?bridge(k):''}
     <h2>这一关要弄懂什么</h2>${l.concept.map(text).join('')}
-    ${example}${widget(k)}${quiz(l.quiz)}
+    ${example}${widget(k)}${quiz(l.quiz)}${k==="14"||k==="22"||k==="27"?journey(k):""}
     <h2>${git?'在终端一步步练':'回到作业 · work/s'+k+'.py'}</h2>
     ${git?l.ops.map(([title,action,commands],i)=>item(title,text(action)+code(commands),i)).join(''):steps(l.steps)}
     ${details('卡住了，给我一个提示',text(l.hint))}
@@ -252,7 +271,7 @@ document.addEventListener('click',async e=>{
     const result=el('#quizResult');
     const ok=Number(b.dataset.quiz)===q[3];
     result.className='tip '+(ok?'good':'warn');
-    result.textContent=ok?'判断正确。'+q[4]:'再试一下。先用纸笔走一遍例子，注意哪些值发生了变化。';
+    result.textContent=ok?'判断正确。'+q[4]:'再想一下。'+BOOK[location.hash.slice(1).toLowerCase()].quizHint;
   } else if(b.dataset.row!==undefined){selectedRow=Number(b.dataset.row);maskDemo();}
   else if(b.dataset.pick!==undefined || b.hasAttribute('data-swap')){
     const status=el('#pickResult');
