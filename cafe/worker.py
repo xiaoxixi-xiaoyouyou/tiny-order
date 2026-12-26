@@ -64,11 +64,14 @@ def run(key):
 if __name__ == '__main__':
     code, output = sys.argv[1:3]
     try:
-        if code == 'play':
+        if code in ('play','compare'):
             import torch
             torch.set_num_threads(1)
-            from cafe.experiment import play
-            play(sys.argv[3:])
+            from cafe.experiment import play, compare
+            if code == 'play':
+                play(sys.argv[3:])
+            else:
+                compare()
         else:
             run(code)
         record = {'ok': True}

@@ -93,7 +93,13 @@ def check(key):
         same(f(abs,-4,0), -4, '零次动作', '完全不执行时该保留哪个值？')
         same(f(str.upper,'tea',1), 'TEA', '把动作换成字符串大写', '不要假设 step 只处理数字。')
     elif key == '13':
-        f = student(key,'evaluate')
+        import work.s07 as scoring
+        import work.s10 as counter
+        with patch.object(counter,'serve',wraps=counter.serve) as route, patch.object(scoring,'accuracy',wraps=scoring.accuracy) as score:
+            f = student(key,'evaluate')
+            first = f(['水 茶 外送 取 一号','奶 汁 打包 取 二号'],['水','茶'])
+            close(first,0.5,'两张订单里有一张错标','检查输入顺序，使用传入的标签打分。')
+            require(route.call_count>=2 and score.called,'没有同时观察到第 10 关和第 07 关的函数调用。','本关要组合已有模块。从 work 导入并使用已有的接单和计分函数。')
         data = orders()
         random.Random(231).shuffle(data)
         lines = [' '.join(r[:-1]) for r in data]

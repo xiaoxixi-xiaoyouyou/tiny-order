@@ -130,8 +130,8 @@ def main(args):
         print('一号点红茶，二号点牛奶。\n红茶 牛奶 堂食 取 二号 → 牛奶\n只把“二号”改成“一号”，会发生什么？')
         print('这是示例订单。先打开 work/s01.py，学会修改自己的第一行。')
         return 0
-    if arg == 'play':
-        result = invoke('play',args[1:])
+    if arg in ('play','compare'):
+        result = invoke(arg,args[1:])
         print(result.get('log',''))
         if not result['ok']:
             print(result['seen'],result['hint'],'先完成第 27 关。')

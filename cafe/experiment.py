@@ -7,7 +7,7 @@ from cafe.feedback import METRICS, require, student, close
 SEED = 37
 CONFIG = {
     'mlp': dict(width=48, steps=80, lr=0.025),
-    'lm': dict(width=32, steps=150, lr=0.008),
+    'lm': dict(width=32, steps=240, lr=0.004),
 }
 
 
@@ -101,3 +101,10 @@ def play(args):
         print(f'{" ".join(row)} → {WORDS[pred[i]]}（模型分配的概率 {probs[i,pred[i]].item():.1%}）')
         print('末层最后一行  '+'  '.join(f'{w} {v:.0%}' for w,v in zip(row,attn[i,-1].tolist())))
     print('这些权重描述本层怎样混合信息，不能单凭权重断定预测的原因。')
+
+
+def compare():
+    print('只更换初始化种子，数据和训练设置固定。以下两次用于观察差异，不代表平均成绩。')
+    for seed in [SEED,513]:
+        experiment('lm',seed=seed)
+    print('想一想：两次训练的损失变化和取杯命中数是否总是同步？')

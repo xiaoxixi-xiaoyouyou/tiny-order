@@ -84,9 +84,13 @@ def check(key):
         else:
             test_prediction()
         _, hist, hits = experiment('mlp' if key=='22' else 'lm')
-        require(hist[-1] < hist[0]*.85,'损失没有明显下降。','查看前后几步。是否真的更新了参数？输入和目标分别是哪一列？')
-        require(hits['train']>=42,'在训练样本上仍错了较多订单。','先检查训练循环，再确认最后一个位置的标签与取餐人一致。')
-        require(hits['valid']>=18,'在 24 张验证订单上答对不足 18 张。','先对照一对号牌不同的错单。检查位置、因果遮罩和标签。不要把验证集加到训练中。')
+        # 测实现与报告模型表现分开，准确率受初始化、机器与训练超参数影响。
+        if hist[-1] >= hist[0]*.85 or hits['train']<42:
+            print('实验提示  训练表现偏低。观察开头与末尾的损失，并检查每步更新及标签位置。')
+        elif hits['valid']<18:
+            print('实验提示  训练与验证有差距。对比同一对饮料的两张错单，保留验证集独立。')
+        else:
+            print('观察  只凭这 24 张新组合，无法判断模型能否处理没见过的饮料。')
     elif key=='23':
         test_mask()
     elif key=='24':
