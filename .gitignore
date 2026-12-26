@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venv*/
+.local/
+.practice/
+我的进度.html
+*.pt
+*.pth
+.DS_Store
+.vscode/
+.idea/
