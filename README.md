@@ -61,3 +61,7 @@ python go.py 1
 ## 参考
 
 从简单函数走向浅层网络的安排参考吴恩达参与讲授的 [Neural Networks and Deep Learning](https://www.coursera.org/learn/neural-networks-deep-learning)，序列部分参考 [Sequence Models](https://www.coursera.org/learn/nlp-sequence-models) 的公开课程大纲。课程题目、数据和反馈独立编写。模型使用 [PyTorch 教程](https://docs.pytorch.org/tutorials/beginner/basics/intro.html) 中的基础工具，并将 [Transformer 原论文](https://arxiv.org/abs/1706.03762) 中的注意力机制用于一个简化的自回归预测任务。
+
+## 许可证
+
+本项目采用 [MIT 许可证](LICENSE)。
